@@ -45,6 +45,11 @@ class ToolsAccessoriesCatalogTests(unittest.TestCase):
         self.assertIn('class="skin-panel skin-default"', html)
         self.assertIn('class="skin-panel skin-ares"', html)
         self.assertIn("not app screenshots", html.lower())
+        css = (ROOT / "tools-accessories" / "catalog.css").read_text(encoding="utf-8")
+        self.assertRegex(css, r"\.skin-comparison figcaption\{[^}]*font-size:12px")
+        self.assertRegex(css, r"\.skin-name\{[^}]*font:700 12px/1\.3 var\(--mono\)")
+        self.assertRegex(css, r"\.skin-name\{[^}]*min-height:2\.6em")
+        self.assertRegex(css, r"\.skin-footnote\{[^}]*font:12px/1\.4 var\(--mono\)")
 
     def test_catalog_exposes_search_and_filter_controls(self):
         html = CATALOG_PATH.read_text(encoding="utf-8")
