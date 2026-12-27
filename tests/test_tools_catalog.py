@@ -13,13 +13,38 @@ class ToolsAccessoriesCatalogTests(unittest.TestCase):
 
     def test_catalog_has_searchable_entries_with_four_facts(self):
         html = CATALOG_PATH.read_text(encoding="utf-8")
-        cards = re.findall(r'<article\b[^>]*class="catalog-card"[^>]*>(.*?)</article>', html, re.S)
+        cards = re.findall(r'(<article\b[^>]*class="catalog-card"[^>]*>.*?</article>)', html, re.S)
         self.assertGreaterEqual(len(cards), 8)
         for index, card in enumerate(cards, 1):
             with self.subTest(card=index):
                 for label in ("What", "Maintainer", "Works", "Access"):
                     self.assertRegex(card, rf"<dt>{label}</dt>")
                 self.assertRegex(card, r'href="#ref-\d{2}"')
+
+    def test_customization_filter_has_skins_mod_and_desktop_plugins(self):
+        html = CATALOG_PATH.read_text(encoding="utf-8")
+        cards = re.findall(r'(<article\b[^>]*class="catalog-card"[^>]*>.*?</article>)', html, re.S)
+        customization = [
+            card for card in cards
+            if re.search(r'data-category="[^"]*\bcustomization\b[^"]*"', card)
+        ]
+        self.assertEqual(len(customization), 3)
+        joined = " ".join(customization)
+        for title in ("Skins &amp; Themes", "Hermes Mod", "Desktop UI plugins"):
+            self.assertIn(title, joined)
+        for card in customization:
+            for label in ("What", "Maintainer", "Works", "Access"):
+                self.assertRegex(card, rf"<dt>{label}</dt>")
+        self.assertIn('data-filter="customization"', html)
+        for ref in ("#ref-12", "#ref-13", "#ref-14"):
+            self.assertIn(f'href="{ref}"', joined)
+
+    def test_skin_comparison_is_labeled_as_an_illustrative_schematic(self):
+        html = CATALOG_PATH.read_text(encoding="utf-8")
+        self.assertIn('class="skin-comparison"', html)
+        self.assertIn('class="skin-panel skin-default"', html)
+        self.assertIn('class="skin-panel skin-ares"', html)
+        self.assertIn("not app screenshots", html.lower())
 
     def test_catalog_exposes_search_and_filter_controls(self):
         html = CATALOG_PATH.read_text(encoding="utf-8")
@@ -35,7 +60,7 @@ class ToolsAccessoriesCatalogTests(unittest.TestCase):
         self.assertEqual(len(ids), len(set(ids)))
         ref_ids = set(re.findall(r'\bid="(ref-\d{2})"', html))
         cited = set(re.findall(r'href="#(ref-\d{2})"', html))
-        self.assertEqual({f"ref-{number:02d}" for number in range(1, 12)}, ref_ids)
+        self.assertEqual({f"ref-{number:02d}" for number in range(1, 15)}, ref_ids)
         self.assertTrue(cited)
         self.assertLessEqual(cited, ref_ids)
 

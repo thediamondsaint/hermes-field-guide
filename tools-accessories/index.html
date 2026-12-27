@@ -39,6 +39,7 @@
           <button class="catalog-filter" type="button" data-filter="plugins" aria-pressed="false">PLUGINS</button>
           <button class="catalog-filter" type="button" data-filter="mcp" aria-pressed="false">MCP</button>
           <button class="catalog-filter" type="button" data-filter="messaging" aria-pressed="false">MESSAGING</button>
+          <button class="catalog-filter" type="button" data-filter="customization" aria-pressed="false">CUSTOMIZATION</button>
         </div>
         <label class="search-label">Search the catalog
           <input id="toolSearch" type="search" placeholder="Try Spotify, MCP, credentials…" autocomplete="off">
@@ -153,6 +154,56 @@
           </dl>
           <p class="card-sources">Source: <a href="#ref-08">[8]</a></p>
         </article>
+
+        <article class="catalog-card" data-category="customization" data-search="skins themes default ares color palette branding yaml cli tui desktop appearance">
+          <div class="card-top"><span class="card-index">10 / APPEARANCE</span><span class="tier tier-official">OFFICIAL · BUILT-IN</span></div>
+          <h3>Skins &amp; Themes</h3>
+          <figure class="skin-comparison" aria-labelledby="skinCompareCaption">
+            <figcaption id="skinCompareCaption"><strong>Same demo. Different palette.</strong><span>Illustrative schematic—not app screenshots.</span></figcaption>
+            <div class="skin-pair">
+              <div class="skin-panel skin-default">
+                <p class="skin-name">DEFAULT · WARM GOLD</p>
+                <div class="skin-screen"><p class="skin-brand">HERMES / FIELD NOTES</p><p><b>YOU</b> Sort these notes.</p><p><b>HERMES</b> I’ll group the decisions first.</p></div>
+              </div>
+              <div class="skin-panel skin-ares">
+                <p class="skin-name">ARES · CRIMSON &amp; BRONZE</p>
+                <div class="skin-screen"><p class="skin-brand">HERMES / FIELD NOTES</p><p><b>YOU</b> Sort these notes.</p><p><b>HERMES</b> I’ll group the decisions first.</p></div>
+              </div>
+            </div>
+            <p class="skin-footnote">Palette-only example; actual skins may also change branding and other display details.</p>
+          </figure>
+          <dl class="facts">
+            <div><dt>What</dt><dd>Changes appearance and branding, not the agent’s tools or skills.</dd></div>
+            <div><dt>Maintainer</dt><dd>Nous Research · official built-in skins.</dd></div>
+            <div><dt>Works</dt><dd>CLI and TUI; Desktop also offers themes, with some surface-specific differences.</dd></div>
+            <div><dt>Access</dt><dd>Built-in skins need no extra credentials. Custom skins are local YAML under <code>~/.hermes/skins/</code>, selected through Hermes config.</dd></div>
+          </dl>
+          <p class="card-sources">Source: <a href="#ref-12">[12]</a></p>
+        </article>
+
+        <article class="catalog-card" data-category="customization" data-search="hermes mod cocktailpeanut community skin editor browser live preview local yaml config">
+          <div class="card-top"><span class="card-index">11 / EDITOR</span><span class="tier tier-community">COMMUNITY · EXECUTABLE</span></div>
+          <h3>Hermes Mod</h3>
+          <dl class="facts">
+            <div><dt>What</dt><dd>A browser-based editor for Hermes CLI skins, with a live preview and YAML output.</dd></div>
+            <div><dt>Maintainer</dt><dd>cocktailpeanut · community project.</dd></div>
+            <div><dt>Works</dt><dd>Alongside Hermes CLI through its local web UI.</dd></div>
+            <div><dt>Access</dt><dd>Activation writes skin files under <code>~/.hermes/skins/</code> and updates <code>~/.hermes/config.yaml</code>. Review the community source before running it.</dd></div>
+          </dl>
+          <p class="card-sources">Source: <a href="#ref-14">[14]</a></p>
+        </article>
+
+        <article class="catalog-card" data-category="customization plugins" data-search="desktop ui plugins panes routes sidebar navigation palette commands javascript sdk capabilities native app">
+          <div class="card-top"><span class="card-index">12 / EXTENSIONS</span><span class="tier tier-official">OFFICIAL SDK · ADD-ONS VARY</span></div>
+          <h3>Desktop UI plugins</h3>
+          <dl class="facts">
+            <div><dt>What</dt><dd>Adds workspace panes, routes, sidebar links, and command-palette entries to the native Desktop app.</dd></div>
+            <div><dt>Maintainer</dt><dd>Nous Research maintains the SDK; individual add-on maintainers vary.</dd></div>
+            <div><dt>Works</dt><dd>Native Hermes Desktop.</dd></div>
+            <div><dt>Access</dt><dd>Plugins run JavaScript in the app and may request host or gateway capabilities. Review each add-on’s declared access before enabling it.</dd></div>
+          </dl>
+          <p class="card-sources">Source: <a href="#ref-13">[13]</a></p>
+        </article>
       </div>
       <div class="empty-state" id="emptyState" hidden>No matches. Try another search or choose ALL.</div>
     </section>
@@ -172,6 +223,9 @@
         <li id="ref-09"><a href="https://hermesagent.com/marketplace/spotify" target="_blank" rel="noopener noreferrer">Spotify marketplace listing ↗</a></li>
         <li id="ref-10"><a href="https://hermesagent.com/marketplace/homeassistant" target="_blank" rel="noopener noreferrer">Home Assistant marketplace listing ↗</a></li>
         <li id="ref-11"><a href="https://hermesagent.com/marketplace/blender" target="_blank" rel="noopener noreferrer">Blender marketplace listing ↗</a></li>
+        <li id="ref-12"><a href="https://hermesagent.com/docs/user-guide/features/skins" target="_blank" rel="noopener noreferrer">Skins &amp; Themes ↗</a></li>
+        <li id="ref-13"><a href="https://hermesagent.com/docs/developer-guide/desktop-plugin-sdk" target="_blank" rel="noopener noreferrer">Desktop Plugin SDK ↗</a></li>
+        <li id="ref-14"><a href="https://github.com/cocktailpeanut/hermes-mod" target="_blank" rel="noopener noreferrer">Hermes Mod repository ↗</a></li>
       </ol>
       <p class="catalog-disclaimer">Independent learning resource. Listings, access requirements, and availability can change; confirm current details at the linked source before connecting an account or local service.</p>
     </section>
