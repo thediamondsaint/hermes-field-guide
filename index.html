@@ -139,7 +139,11 @@
     const cards=[...document.querySelectorAll('.resource')],filters=[...document.querySelectorAll('.filter')],search=document.getElementById('resourceSearch');let activeFilter='all';
     function filterResources(){const term=search.value.trim().toLowerCase();let visible=0;cards.forEach(card=>{const categoryOk=activeFilter==='all'||card.dataset.category===activeFilter;const text=(card.innerText+' '+card.dataset.search).toLowerCase();const searchOk=!term||text.includes(term);const show=categoryOk&&searchOk;card.hidden=!show;if(show)visible++});document.getElementById('resourceCount').textContent=`${visible} ${visible===1?'resource':'resources'} shown`;document.getElementById('noResults').style.display=visible?'none':'block';}
     filters.forEach(b=>b.addEventListener('click',()=>{activeFilter=b.dataset.filter;filters.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));filterResources()}));search.addEventListener('input',filterResources);filterResources();
-    const menuButton=document.getElementById('menuButton'),nav=document.getElementById('mainNav');menuButton.addEventListener('click',()=>{const open=menuButton.getAttribute('aria-expanded')!=='true';menuButton.setAttribute('aria-expanded',String(open));nav.classList.toggle('open',open)});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menuButton.setAttribute('aria-expanded','false')}));
+    const menuButton=document.getElementById('menuButton'),nav=document.getElementById('mainNav');
+    function closeMenu(restoreFocus=false){nav.classList.remove('open');menuButton.setAttribute('aria-expanded','false');if(restoreFocus)menuButton.focus();}
+    menuButton.addEventListener('click',()=>{const open=menuButton.getAttribute('aria-expanded')!=='true';menuButton.setAttribute('aria-expanded',String(open));nav.classList.toggle('open',open)});
+    nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>closeMenu()));
+    document.addEventListener('keydown',event=>{if(event.key==='Escape'&&menuButton.getAttribute('aria-expanded')==='true')closeMenu(true)});
   </script>
 </body>
 </html>
