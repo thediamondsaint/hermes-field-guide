@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ece9df">
+  <meta name="description" content="A searchable discovery guide to Hermes Agent tools, skills, plugins, MCP servers, and integrations.">
+  <title>Tools &amp; Accessories — The Hermes Field Guide</title>
+  <link rel="stylesheet" href="../cheat-sheets/style.css">
+  <link rel="stylesheet" href="catalog.css">
+</head>
+<body>
+  <header class="wrap topbar">
+    <a class="brand" href="../" aria-label="The Hermes Field Guide home"><span class="brand-mark" aria-hidden="true">H</span><span>HERMES FIELD GUIDE</span></a>
+    <nav class="catalog-nav" aria-label="Section navigation">
+      <a href="../">Field guide</a>
+      <a href="../cheat-sheets/">Cheat sheets</a>
+      <a class="top-link" href="https://hermesagent.com/marketplace" target="_blank" rel="noopener noreferrer">OFFICIAL MARKETPLACE ↗</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <section class="catalog-hero" aria-labelledby="pageTitle">
+      <p class="eyebrow">A FIELD GUIDE TO THE ECOSYSTEM · 01</p>
+      <h1 id="pageTitle">Tools &amp;<br><em>accessories.</em></h1>
+      <p class="lede">A compact map of the built-ins, skills, plugins, and connections that can extend Hermes Agent. Start with the official docs; check each listing’s maintainer and access needs before connecting it.</p>
+      <div class="catalog-note"><strong>Discovery catalog, not an installer.</strong> Entries link to their source documentation or listing. Availability and permissions depend on your Hermes setup and the integration you choose.</div>
+    </section>
+
+    <section aria-labelledby="browseTitle" class="browse-section">
+      <div class="browse-heading">
+        <div><p class="kicker">THE KIT</p><h2 id="browseTitle">Find the right piece.</h2></div>
+        <p>Use the filters or search by name, job, surface, maintainer, or access requirement.</p>
+      </div>
+      <div class="catalog-controls">
+        <div class="catalog-filters" role="group" aria-label="Filter tools and accessories">
+          <button class="catalog-filter" type="button" data-filter="all" aria-pressed="true">ALL</button>
+          <button class="catalog-filter" type="button" data-filter="core" aria-pressed="false">CORE</button>
+          <button class="catalog-filter" type="button" data-filter="skills" aria-pressed="false">SKILLS</button>
+          <button class="catalog-filter" type="button" data-filter="plugins" aria-pressed="false">PLUGINS</button>
+          <button class="catalog-filter" type="button" data-filter="mcp" aria-pressed="false">MCP</button>
+          <button class="catalog-filter" type="button" data-filter="messaging" aria-pressed="false">MESSAGING</button>
+        </div>
+        <label class="search-label">Search the catalog
+          <input id="toolSearch" type="search" placeholder="Try Spotify, MCP, credentials…" autocomplete="off">
+        </label>
+      </div>
+      <p class="result-count" id="catalogCount" aria-live="polite"></p>
+      <div class="catalog-grid" id="catalogGrid">
+        <article class="catalog-card" data-category="core" data-search="built in tools toolsets browser web search terminal files memory delegation schedules credentials platforms">
+          <div class="card-top"><span class="card-index">01 / CORE</span><span class="tier tier-official">OFFICIAL · BUILT-IN</span></div>
+          <h3>Tools &amp; toolsets</h3>
+          <dl class="facts">
+            <div><dt>What</dt><dd>Built-in capabilities the agent can call, organized into toolsets.</dd></div>
+            <div><dt>Maintainer</dt><dd>Nous Research · Hermes Agent core.</dd></div>
+            <div><dt>Works</dt><dd>Supported Hermes surfaces; availability varies by platform, configuration, and enabled toolsets.</dd></div>
+            <div><dt>Access</dt><dd>Enable the toolsets you need and supply any required provider credentials. Review side effects before granting access.</dd></div>
+          </dl>
+          <p class="card-sources">Sources: <a href="#ref-01">[1]</a> <a href="#ref-02">[2]</a></p>
+        </article>
+
+        <article class="catalog-card" data-category="skills" data-search="skills reusable procedures workflows official optional catalog trusted source tools">
+          <div class="card-top"><span class="card-index">02 / WORKFLOWS</span><span class="tier tier-official">OFFICIAL CATALOG</span></div>
+          <h3>Optional skills</h3>
+          <dl class="facts">
+            <div><dt>What</dt><dd>Reusable instructions that teach Hermes a task or workflow.</dd></div>
+            <div><dt>Maintainer</dt><dd>Official skills are maintained in the Hermes project; other skill sources vary.</dd></div>
+            <div><dt>Works</dt><dd>Hermes surfaces that support skill loading.</dd></div>
+            <div><dt>Access</dt><dd>Needs depend on each skill. Read its source and tool requirements before enabling it.</dd></div>
+          </dl>
+          <p class="card-sources">Sources: <a href="#ref-03">[3]</a> <a href="#ref-04">[4]</a></p>
+        </article>
+
+        <article class="catalog-card" data-category="plugins" data-search="plugin catalog marketplace official verified community directory reviewed trust tiers permissions">
+          <div class="card-top"><span class="card-index">03 / DIRECTORY</span><span class="tier tier-official">OFFICIAL DIRECTORY</span></div>
+          <h3>Hermes Plugin Catalog</h3>
+          <dl class="facts">
+            <div><dt>What</dt><dd>Searchable plugin listings with Official, Verified, or Community tiers; the tier describes the listing, not a blanket security audit.</dd></div>
+            <div><dt>Maintainer</dt><dd>The directory is reviewed by Hermes maintainers; each plugin has its own maintainer.</dd></div>
+            <div><dt>Works</dt><dd>Hermes setups that support plugins; check the individual listing for platform details.</dd></div>
+            <div><dt>Access</dt><dd>Varies by plugin. Review its pinned source, declared capabilities, and credential requests.</dd></div>
+          </dl>
+          <p class="card-sources">Sources: <a href="#ref-05">[5]</a></p>
+        </article>
+
+        <article class="catalog-card" data-category="mcp" data-search="mcp model context protocol servers local stdio remote http external community tools resources auth endpoint">
+          <div class="card-top"><span class="card-index">04 / CONNECTORS</span><span class="tier tier-community">EXTERNAL · COMMUNITY</span></div>
+          <h3>MCP servers</h3>
+          <dl class="facts">
+            <div><dt>What</dt><dd>External servers can expose tools and resources to a Hermes workflow.</dd></div>
+            <div><dt>Maintainer</dt><dd>Varies by server; Hermes itself supports connecting to servers.</dd></div>
+            <div><dt>Works</dt><dd>Local stdio servers or remote HTTP MCP endpoints, according to the server setup.</dd></div>
+            <div><dt>Access</dt><dd>May run local code or send requests to a remote service. Check the source, endpoint, and credentials first.</dd></div>
+          </dl>
+          <p class="card-sources">Source: <a href="#ref-06">[6]</a></p>
+        </article>
+
+        <article class="catalog-card" data-category="plugins" data-search="spotify music playback devices queue search playlists albums library premium account developer app">
+          <div class="card-top"><span class="card-index">05 / MEDIA</span><span class="tier tier-official">OFFICIAL PLUGIN</span></div>
+          <h3>Spotify</h3>
+          <dl class="facts">
+            <div><dt>What</dt><dd>Connects Hermes to Spotify actions such as music search and playback.</dd></div>
+            <div><dt>Maintainer</dt><dd>Nous Research · official marketplace entry.</dd></div>
+            <div><dt>Works</dt><dd>Hermes plugin-capable setups with access to Spotify’s service.</dd></div>
+            <div><dt>Access</dt><dd>Spotify account and the integration’s documented app/auth setup; feature requirements can differ.</dd></div>
+          </dl>
+          <p class="card-sources">Source: <a href="#ref-09">[9]</a></p>
+        </article>
+
+        <article class="catalog-card" data-category="plugins" data-search="home assistant smart home states notifications events cron automation instance token integration">
+          <div class="card-top"><span class="card-index">06 / HOME</span><span class="tier tier-official">OFFICIAL PLUGIN</span></div>
+          <h3>Home Assistant</h3>
+          <dl class="facts">
+            <div><dt>What</dt><dd>Connects Hermes workflows with a Home Assistant installation and its automations.</dd></div>
+            <div><dt>Maintainer</dt><dd>Nous Research · official marketplace entry.</dd></div>
+            <div><dt>Works</dt><dd>Hermes plus a reachable Home Assistant instance.</dd></div>
+            <div><dt>Access</dt><dd>Requires the instance’s documented connection and authentication details. Limit permissions to what you intend Hermes to control.</dd></div>
+          </dl>
+          <p class="card-sources">Source: <a href="#ref-10">[10]</a></p>
+        </article>
+
+        <article class="catalog-card" data-category="plugins mcp" data-search="blender 3d modeling local application mcp blender lab workflow skill git uv">
+          <div class="card-top"><span class="card-index">07 / CREATIVE</span><span class="tier tier-official">OFFICIAL LISTING</span></div>
+          <h3>Blender integration</h3>
+          <dl class="facts">
+            <div><dt>What</dt><dd>A Blender workflow skill paired with a local MCP connection.</dd></div>
+            <div><dt>Maintainer</dt><dd>Nous Research · official marketplace entry.</dd></div>
+            <div><dt>Works</dt><dd>Hermes connected to a local Blender environment.</dd></div>
+            <div><dt>Access</dt><dd>Follow the listing’s setup for Blender, Git, and uv; approve local app/add-on actions deliberately.</dd></div>
+          </dl>
+          <p class="card-sources">Source: <a href="#ref-11">[11]</a></p>
+        </article>
+
+        <article class="catalog-card" data-category="messaging" data-search="messaging gateway telegram discord whatsapp signal slack channels bots allowlist pairing credentials">
+          <div class="card-top"><span class="card-index">08 / CHANNELS</span><span class="tier tier-official">OFFICIAL · GATEWAY</span></div>
+          <h3>Messaging integrations</h3>
+          <dl class="facts">
+            <div><dt>What</dt><dd>Routes Hermes conversations through supported messaging platforms.</dd></div>
+            <div><dt>Maintainer</dt><dd>Nous Research maintains Hermes; each platform and bot service is separate.</dd></div>
+            <div><dt>Works</dt><dd>Messaging Gateway deployments with a configured supported channel.</dd></div>
+            <div><dt>Access</dt><dd>Platform-specific bot credentials. Keep pairing or allowlists in place so only intended users can reach the agent.</dd></div>
+          </dl>
+          <p class="card-sources">Source: <a href="#ref-07">[7]</a></p>
+        </article>
+
+        <article class="catalog-card" data-category="core plugins" data-search="nous portal tool gateway oauth subscription remote providers access account">
+          <div class="card-top"><span class="card-index">09 / PROVIDERS</span><span class="tier tier-official">OFFICIAL SERVICE</span></div>
+          <h3>Nous Portal Tool Gateway</h3>
+          <dl class="facts">
+            <div><dt>What</dt><dd>A managed route for accessing supported tools through Nous Portal.</dd></div>
+            <div><dt>Maintainer</dt><dd>Nous Research.</dd></div>
+            <div><dt>Works</dt><dd>Hermes configurations that support the Portal Tool Gateway.</dd></div>
+            <div><dt>Access</dt><dd>Portal sign-in and the plan or entitlement required by the selected gateway feature.</dd></div>
+          </dl>
+          <p class="card-sources">Source: <a href="#ref-08">[8]</a></p>
+        </article>
+      </div>
+      <div class="empty-state" id="emptyState" hidden>No matches. Try another search or choose ALL.</div>
+    </section>
+
+    <section class="sources" aria-labelledby="sourcesTitle">
+      <p class="kicker">CHECK THE SOURCE</p>
+      <h2 id="sourcesTitle">Official references.</h2>
+      <ol class="source-list">
+        <li id="ref-01"><a href="https://hermesagent.com/docs/reference/tools-reference" target="_blank" rel="noopener noreferrer">Built-in Tools Reference ↗</a></li>
+        <li id="ref-02"><a href="https://hermesagent.com/docs/reference/toolsets-reference" target="_blank" rel="noopener noreferrer">Toolsets Reference ↗</a></li>
+        <li id="ref-03"><a href="https://hermesagent.com/docs/user-guide/features/skills" target="_blank" rel="noopener noreferrer">Skills System ↗</a></li>
+        <li id="ref-04"><a href="https://hermesagent.com/docs/reference/optional-skills-catalog" target="_blank" rel="noopener noreferrer">Optional Skills Catalog ↗</a></li>
+        <li id="ref-05"><a href="https://hermesagent.com/docs/user-guide/features/plugin-catalog" target="_blank" rel="noopener noreferrer">Plugin Catalog &amp; trust tiers ↗</a></li>
+        <li id="ref-06"><a href="https://hermesagent.com/docs/user-guide/features/mcp" target="_blank" rel="noopener noreferrer">MCP servers ↗</a></li>
+        <li id="ref-07"><a href="https://hermesagent.com/docs/user-guide/messaging" target="_blank" rel="noopener noreferrer">Messaging Gateway ↗</a></li>
+        <li id="ref-08"><a href="https://hermesagent.com/docs/integrations/nous-portal" target="_blank" rel="noopener noreferrer">Nous Portal ↗</a></li>
+        <li id="ref-09"><a href="https://hermesagent.com/marketplace/spotify" target="_blank" rel="noopener noreferrer">Spotify marketplace listing ↗</a></li>
+        <li id="ref-10"><a href="https://hermesagent.com/marketplace/homeassistant" target="_blank" rel="noopener noreferrer">Home Assistant marketplace listing ↗</a></li>
+        <li id="ref-11"><a href="https://hermesagent.com/marketplace/blender" target="_blank" rel="noopener noreferrer">Blender marketplace listing ↗</a></li>
+      </ol>
+      <p class="catalog-disclaimer">Independent learning resource. Listings, access requirements, and availability can change; confirm current details at the linked source before connecting an account or local service.</p>
+    </section>
+  </main>
+  <footer class="wrap footer">
+    <p><strong>The Hermes Field Guide</strong> is an independent fan-made resource, not an official Nous Research publication.</p>
+    <a href="../">BACK TO THE FIELD GUIDE ↑</a>
+  </footer>
+  <script>
+    (() => {
+      const cards = [...document.querySelectorAll('.catalog-card')];
+      const filters = [...document.querySelectorAll('.catalog-filter')];
+      const search = document.getElementById('toolSearch');
+      const count = document.getElementById('catalogCount');
+      const empty = document.getElementById('emptyState');
+      let activeFilter = 'all';
+
+      function filterCatalog() {
+        const term = search.value.trim().toLowerCase();
+        let shown = 0;
+        for (const card of cards) {
+          const categories = card.dataset.category.split(/\s+/);
+          const categoryMatch = activeFilter === 'all' || categories.includes(activeFilter);
+          const textMatch = !term || `${card.innerText} ${card.dataset.search}`.toLowerCase().includes(term);
+          card.hidden = !(categoryMatch && textMatch);
+          if (!card.hidden) shown += 1;
+        }
+        count.textContent = `${shown} ${shown === 1 ? 'entry' : 'entries'} shown`;
+        empty.hidden = shown !== 0;
+      }
+
+      filters.forEach((button) => button.addEventListener('click', () => {
+        activeFilter = button.dataset.filter;
+        filters.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+        filterCatalog();
+      }));
+      search.addEventListener('input', filterCatalog);
+      filterCatalog();
+    })();
+  </script>
+</body>
+</html>
