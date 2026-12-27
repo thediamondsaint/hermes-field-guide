@@ -49,6 +49,12 @@ class ToolsAccessoriesCatalogTests(unittest.TestCase):
                     target = target / "index.html"
                 self.assertTrue(target.is_file(), f"missing local target: {route}")
 
+    def test_mobile_header_keeps_cheatsheets_and_marketplace_shortcuts(self):
+        css = (CATALOG_PATH.parent / "catalog.css").read_text(encoding="utf-8")
+        self.assertIn(".catalog-nav>a:nth-child(2){display:inline-flex", css)
+        self.assertIn("grid-template-columns:repeat(2,minmax(0,1fr))", css)
+        self.assertRegex(css, r"\.catalog-nav>a:nth-child\(2\)\{[^}]*min-height:44px")
+
     def test_catalog_is_discovery_not_an_installer(self):
         html = CATALOG_PATH.read_text(encoding="utf-8").lower()
         self.assertIn("discovery catalog", html)
